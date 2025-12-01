@@ -1,5 +1,7 @@
 import { useNavigate } from "react-router-dom"
 import styled from "styled-components"
+import Favorite from "../pages/Favorite"
+import FavoriteButton from "./FavoriteButton"
 
 
 const CardContainer = styled.section`
@@ -12,6 +14,8 @@ const CardContainer = styled.section`
   gap: 10px;
   padding-bottom: 10px;
   border-radius: 10px;
+  border-bottom: 5px solid black ;
+  border-right: 5px solid black;
 
   img{
     width: 120px;
@@ -23,7 +27,10 @@ export const Card = ({poketmon}) => {
     return (
         <CardContainer onClick={() => navigate(`/detail/${poketmon.id}`)}>
             <img src={poketmon.front} />
-            <div>{poketmon.name}</div>
+            <div>
+              {poketmon.name}
+              <FavoriteButton poketmonId={poketmon.id} />
+            </div>
         </CardContainer>
     )
 }

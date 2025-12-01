@@ -25,3 +25,15 @@ export const poketmonSlice = createSlice({
     })
   } 
 })
+
+export const favoriteSlice = createSlice({
+  name: 'favorite',
+  initialState: [1, 2, 3],
+  reducers: {
+    addToFavorite (state, action) { state.push(action.payload.poketmonId) },
+    removeFromFavorite(state, action){ 
+      const index = state.indexOf(action.payload.poketmonId)
+      if (index !== -1) state.splice(index, 1)
+    }
+  }
+})
